@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LoginError",
+  "type": "object",
+  "required": ["errorCode", "errorDescription", "errorType", "recoverable"],
+  "additionalProperties": false,
+  "properties": {
+    "errorCode": { "type": "string", "minLength": 1 },
+    "errorDescription": { "type": "string", "minLength": 1 },
+    "errorType": { "type": "string", "enum": ["CRITICAL", "WARNING"] },
+    "recoverable": { "type": "boolean" },
+    "impact": { "type": "string", "minLength": 1 },
+    "resolution": { "type": "string", "minLength": 1 }
+  }
+}

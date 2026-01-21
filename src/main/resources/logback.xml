@@ -1,0 +1,28 @@
+<configuration scan="true">
+    <property name="LOG_PATH" value="logs" />
+    <property name="LOG_FILE" value="${LOG_PATH}/current-test.log" />
+
+    <!-- Console -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+            <pattern><![CDATA[%d{yyyy-MM-dd HH:mm:ss} %-5level [%thread] %logger{36} - %replace(%msg){'(?i)(password|token|secret|api[_-]?key|authorization)\s*=\s*([^,\s"]+)','$1=****'}%n]]></pattern>
+        </encoder>
+    </appender>
+
+    <!-- Rolling file -->
+    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_FILE}</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_PATH}/current-test.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>7</maxHistory>
+        </rollingPolicy>
+        <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+            <pattern><![CDATA[%d{yyyy-MM-dd HH:mm:ss} %-5level [%thread] %logger{36} - %replace(%msg){'(?i)(password|token|secret|api[_-]?key|authorization)\s*=\s*([^,\s"]+)','$1=****'}%n]]></pattern>
+        </encoder>
+    </appender>
+
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="FILE"/>
+    </root>
+</configuration>
